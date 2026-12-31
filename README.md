@@ -18,10 +18,10 @@
 
 ---
 
-## 🎮 Contribution Radar
+## 📡 Contribution Radar
 
 <p align="center">
-  <img src="./assets/contribution-radar.svg" width="100%" alt="Animated contribution Jet game" />
+  <img src="./assets/contribution-radar.svg" width="100%" alt="Sarthak’s GitHub contributions by week and weekday over the past year" />
 </p>
 
 ---
@@ -90,4 +90,4 @@
 ---
 
 ## ⚡ Fun Fact  
-I build projects not just for academics, but to solve **real-world problems** 🚀  
+I build projects not just for academics, but to solve **real-world problems** 🚀

@@ -1,6 +1,11 @@
 name: Auto-Refresh Profile Assets
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/radar.py
+      - .github/workflows/update-assets.yml
   schedule:
     # Runs daily at 00:00 UTC
     - cron: "0 0 * * *"
@@ -11,21 +16,18 @@ permissions:
 
 jobs:
   refresh:
+    timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Refresh Contribution Radar
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          curl -s --retry 3 --max-time 30 "https://www.gitskins.com/api/section/heatmap?username=Sarthak1Developer&theme=cyber&style=jet" -o assets/contribution-radar.svg.tmp || true
-          if [ -s assets/contribution-radar.svg.tmp ] && grep -q "<svg" assets/contribution-radar.svg.tmp; then
-            mv assets/contribution-radar.svg.tmp assets/contribution-radar.svg
-            echo "Updated contribution-radar.svg"
-          else
-            echo "Kept existing contribution-radar.svg"
-            rm -f assets/contribution-radar.svg.tmp
-          fi
+          gh api graphql -f query='query { user(login:"Sarthak1Developer") { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { weekday contributionLevel } } } } } }' > "$RUNNER_TEMP/calendar.json"
+          python3 scripts/radar.py < "$RUNNER_TEMP/calendar.json"
 
       - name: Refresh GitHub Stats Card
         run: |
